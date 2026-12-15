@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-disclosures-v1",
+  "ontologyApiName": "networkAwaiAppDisclosures",
+  "ontologySha256": "1157df86ff4a04e5a8e27e3c26bc0c08f491f722a50edbcbcae849ec5cad79bf",
+  "ontologyMetadataSha256": "60ad363aca22555775c9269080c06264e27314c4d6114f1692a3cd44b74f8921",
+  "sdkTreeSha256": "806990b1e9a9193aa6538899dbbcc04477bd0b704c13f29bac6fb874ed979a7c",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "85e514149cf4f9cdeaf5f9acea9b0dd98f5972c43f593acd9faa7e1d92bc101c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "487e47bc2506b7e515fc55f8e44fef3b39d73fa73846bd833104188a3bd53b61"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "edd953d5aef1c680fd3c10f03358f2291b779961cac0bf71972d7561fd7e3080"
+    },
+    {
+      "path": "sdk/ontology/actions/activateConsentDialogLink.ts",
+      "sha256": "eb03e265233f54629dc188511cbd512fe218da9e2b2c5aa23b88f460923876d9"
+    },
+    {
+      "path": "sdk/ontology/actions/publishDisclosurePage.ts",
+      "sha256": "75def98422f2ab61b095ad20dd3fde609d368d57bed2f4168740808779f0dd0b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerDataTransferRegime.ts",
+      "sha256": "e252ff65ad8adc6aa1d5db6748087aaff21b42178187cff16aff3495dce29b5a"
+    },
+    {
+      "path": "sdk/ontology/actions/runFolderValidationCi.ts",
+      "sha256": "266597429948f48b9def401f7bc64921073ec9bab928a83dfbb7d8a686743b8f"
+    },
+    {
+      "path": "sdk/ontology/actions/validateAppIdentifier.ts",
+      "sha256": "de22e7020a8e255ce962b532cd82e42f7ee85649bc78c32a96cef9ef1a9c8a2c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9ec42ca1de82fc67c6fe35b2b1cfd18a843b3700135f692a08c1b93fdc54e494"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a59bb0100c6bb10db7a45ec5c2565d21324c0d2764a2854ef25222bb82046896"
+    },
+    {
+      "path": "sdk/ontology/objects/AppDisclosurePage.ts",
+      "sha256": "4985489421e9ff32923f400d8b891433a6c02e16402c02440c9fa49203e2ffb4"
+    },
+    {
+      "path": "sdk/ontology/objects/AppIdentifier.ts",
+      "sha256": "5dff61461820092f53b463b0b895cb6b5fa063774cdfce8ad721550debea686c"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentDialogLink.ts",
+      "sha256": "85b97eba298c765377ab6a68a6f5809495ce45024257490a89559e3d1d977616"
+    },
+    {
+      "path": "sdk/ontology/objects/DataTransferRegime.ts",
+      "sha256": "23cd35b65185c2a282860d157d400a967ff6c762b057e37b938ca92cd7901a8a"
+    },
+    {
+      "path": "sdk/ontology/objects/FolderValidationRule.ts",
+      "sha256": "ceedebab868cb5125821eda0e4fdffd521504151801253c92acdeea98a1c87e7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
