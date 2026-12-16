@@ -18,24 +18,39 @@ import type {
 
 export namespace AppIdentifier {
   export type PropertyKeys =
+    | 'appName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValidPackageName'
+    | 'isValidPackage'
+    | 'ontologyVerificationState'
     | 'packageName'
     | 'releaseId'
-    | 'tauriIdentifier'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly applyingRule: $SingleLinkAccessor<FolderValidationRule>;
     readonly disclosurePages: AppDisclosurePage.ObjectSet;
-    readonly folderValidationRule: $SingleLinkAccessor<FolderValidationRule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AppName'
+     */
+    readonly appName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +84,15 @@ export namespace AppIdentifier {
     /**
      *   property status: active
      *
-     *   display name: 'IsValidPackageName'
+     *   display name: 'IsValidPackage'
      */
-    readonly isValidPackageName: $PropType['boolean'] | undefined;
+    readonly isValidPackage: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +108,9 @@ export namespace AppIdentifier {
     /**
      *   property status: active
      *
-     *   display name: 'TauriIdentifier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tauriIdentifier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface AppIdentifier extends $ObjectTypeDefinition {
     strictProps: AppIdentifier.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppIdentifier';
-    description: 'An Android package name used as the folder key, derived from the identifier field in tauri.conf.json.';
+    description: 'An Android package name identifier taken from tauri.conf.json, used as the folder name and app key.';
     displayName: 'App Identifier';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,31 @@ export interface AppIdentifier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      applyingRule: $ObjectMetadata.Link<FolderValidationRule, false>;
       disclosurePages: $ObjectMetadata.Link<AppDisclosurePage, true>;
-      folderValidationRule: $ObjectMetadata.Link<FolderValidationRule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AppName'
+       */
+      appName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +220,15 @@ export interface AppIdentifier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValidPackageName'
+       *   display name: 'IsValidPackage'
        */
-      isValidPackageName: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValidPackage: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +244,9 @@ export interface AppIdentifier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TauriIdentifier'
+       *   display name: 'RepositoryAnchorId'
        */
-      tauriIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

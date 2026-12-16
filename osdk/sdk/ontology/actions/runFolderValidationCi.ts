@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runFolderValidationCi {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +47,38 @@ export namespace runFolderValidationCi {
       nullable: false;
       type: 'string';
     };
-    isEnforcedInCi: {
-      displayName: 'IsEnforcedInCi';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    pattern: {
-      displayName: 'Pattern';
+    lastCiRunAt: {
+      displayName: 'LastCiRunAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     ruleName: {
       displayName: 'RuleName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    rulePattern: {
+      displayName: 'RulePattern';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,18 +95,14 @@ export namespace runFolderValidationCi {
       nullable: false;
       type: 'string';
     };
-    violationCount: {
-      displayName: 'ViolationCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Increments violationCount for any rule that fails during a CI run on check.yml.
+   * Triggers the check-folders.mts CI script and updates lastCiRunAt for all enforced rules.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +113,27 @@ export namespace runFolderValidationCi {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforcedInCi: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly pattern: ActionParam.PrimitiveType<'string'>;
+    readonly lastCiRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ruleName: ActionParam.PrimitiveType<'string'>;
+
+    readonly rulePattern: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly violationCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Increments violationCount for any rule that fails during a CI run on check.yml.
+     * Triggers the check-folders.mts CI script and updates lastCiRunAt for all enforced rules.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runFolderValidationCi.Params,
@@ -124,28 +148,31 @@ export namespace runFolderValidationCi {
 }
 
 /**
- * Increments violationCount for any rule that fails during a CI run on check.yml.
+ * Triggers the check-folders.mts CI script and updates lastCiRunAt for all enforced rules.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEnforcedInCi
- * @param {ActionParam.PrimitiveType<"string">} pattern
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastCiRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} ruleName
+ * @param {ActionParam.PrimitiveType<"string">} rulePattern
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [violationCount]
  */
 export interface runFolderValidationCi extends ActionDefinition<runFolderValidationCi.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runFolderValidationCi';
-    description: 'Increments violationCount for any rule that fails during a CI run on check.yml.';
+    description: 'Triggers the check-folders.mts CI script and updates lastCiRunAt for all enforced rules.';
     displayName: 'Run Folder Validation CI';
     modifiedEntities: {
       FolderValidationRule: {

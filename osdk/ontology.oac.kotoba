@@ -6,57 +6,68 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-disclosures")
   (:iri-base "https://itonami.cloud/ns/app-disclosures#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :app-disclosures/AppDisclosurePage
     (:extends [:kotoba/Resource])
-    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :app-disclosures/entityId)
-    (:required [:app-disclosures/entityId :app-disclosures/pagePath :app-disclosures/sectionCount :app-disclosures/isPublished :app-disclosures/lastUpdated])
-    (:invariant "Every active ConsentDialogLink must resolve to exactly one published AppDisclosurePage.")
-    (:meaning "Resolves the foreign-info-url field in a kotoba restricted-wasm-v1 operation to the correct disclosure page path."))
+    (:required [:app-disclosures/entityId :app-disclosures/pageUrl :app-disclosures/folderName :app-disclosures/publishedAt :app-disclosures/isActive])
+    (:invariant "AppDisclosurePage.isActive implies AppDisclosurePage.folderName matches an AppIdentifier.packageName that is isValidPackage.")
+    (:meaning "Ensures every published disclosure page is linked to a valid app identifier and references at least one data transfer regime."))
 
   (class :app-disclosures/AppIdentifier
     (:extends [:kotoba/Resource])
-    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :app-disclosures/entityId)
-    (:required [:app-disclosures/entityId :app-disclosures/packageName :app-disclosures/tauriIdentifier :app-disclosures/releaseId :app-disclosures/isValidPackageName])
-    (:invariant "Every AppIdentifier with isValidPackageName=true must satisfy at least two dot-separated segments, each starting with a letter and containin")
-    (:meaning "Enforces Android package name syntax rules from check-folders.mjs against AppIdentifier records."))
-
-  (class :app-disclosures/DataTransferRegime
-    (:extends [:kotoba/Resource])
-    (:implements [:app-disclosures/DomainGovernedArtifact])
-    (:primary-key :app-disclosures/entityId)
-    (:required [:app-disclosures/entityId :app-disclosures/countryCode :app-disclosures/regimeName :app-disclosures/requiresConsent :app-disclosures/article17Paragraph2Measures])
-    (:invariant "Each DataTransferRegime must map to at most one section per AppDisclosurePage, and every section on a published page must correspond to a re")
-    (:meaning "Maps DataTransferRegime records to the corresponding anchor sections (#us, #gb, …) on AppDisclosurePage."))
+    (:required [:app-disclosures/entityId :app-disclosures/packageName :app-disclosures/appName :app-disclosures/releaseId :app-disclosures/isValidPackage])
+    (:invariant "ConsentDialogLink.isActive implies ConsentDialogLink.targetPages.every(p => p.isActive === true).")
+    (:meaning "Guarantees that consent dialog links only point to active, published disclosure pages."))
 
   (class :app-disclosures/ConsentDialogLink
     (:extends [:kotoba/Resource])
-    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :app-disclosures/entityId)
-    (:required [:app-disclosures/entityId :app-disclosures/operationId :app-disclosures/runtimeProfile :app-disclosures/resolvedUrl :app-disclosures/isActive])
-    (:invariant "AppIdentifier.tauriIdentifier must always be sourced from tauri.conf.json, never inferred from release.json id.")
-    (:meaning "Extracts the identifier field from tauri.conf.json to populate AppIdentifier.tauriIdentifier."))
+    (:required [:app-disclosures/entityId :app-disclosures/linkUrl :app-disclosures/dialogType :app-disclosures/activatedAt :app-disclosures/isActive])
+    (:invariant "AppDisclosurePage.isActive implies AppDisclosurePage.referencedRegimes.length >= 1.")
+    (:meaning "Enforces that every disclosure page references a registered data transfer regime for the recipient's country."))
+
+  (class :app-disclosures/DataTransferRegime
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/countryCode :app-disclosures/regimeName :app-disclosures/regulatoryBody :app-disclosures/registeredAt])
+    (:invariant "AppIdentifier.isValidPackage implies AppIdentifier.packageName matches at least two dot-separated segments, each starting with a letter and")
+    (:meaning "Validates that top-level folder names conform to Android package name syntax as enforced by check-folders.mts."))
 
   (class :app-disclosures/FolderValidationRule
     (:extends [:kotoba/Resource])
-    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :app-disclosures/entityId)
-    (:required [:app-disclosures/entityId :app-disclosures/ruleName :app-disclosures/pattern :app-disclosures/isEnforcedInCi :app-disclosures/violationCount])
+    (:required [:app-disclosures/entityId :app-disclosures/ruleName :app-disclosures/rulePattern :app-disclosures/isEnforced :app-disclosures/lastCiRunAt])
+    (:invariant "ValidationDigest.egressPermitted === false implies ValidationDigest.executionMode === 'VALIDATE_ONLY'.")
+    (:meaning "Binds a validation digest to a specific execution mode, ensuring egress posture is consistent with the governed admission state."))
+
+  (class :app-disclosures/ValidationDigest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/digestValue :app-disclosures/generatedAt :app-disclosures/statusLabel])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A rule enforced by scripts/check-folders.mjs to ensure top-level folder names are valid Android package names."))
+    (:meaning "A SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE execution mode."))
 
   (relation :app-disclosures/appIdentifierHasDisclosurePage
     (:from :app-disclosures/AppIdentifier)
-    (:to :app-disclosures/AppDisclosurePage)
-    (:foreign-key :app-disclosures/entityId))
-
-  (relation :app-disclosures/dataTransferRegimeAppearsInDisclosurePage
-    (:from :app-disclosures/DataTransferRegime)
     (:to :app-disclosures/AppDisclosurePage)
     (:foreign-key :app-disclosures/entityId))
 
@@ -65,39 +76,67 @@
     (:to :app-disclosures/AppDisclosurePage)
     (:foreign-key :app-disclosures/entityId))
 
+  (relation :app-disclosures/appDisclosurePageReferencesRegime
+    (:from :app-disclosures/AppDisclosurePage)
+    (:to :app-disclosures/DataTransferRegime)
+    (:foreign-key :app-disclosures/entityId))
+
   (relation :app-disclosures/folderValidationRuleAppliesToAppIdentifier
     (:from :app-disclosures/FolderValidationRule)
     (:to :app-disclosures/AppIdentifier)
     (:foreign-key :app-disclosures/entityId))
 
+  (relation :app-disclosures/validationDigestBindsExecutionMode
+    (:from :app-disclosures/ValidationDigest)
+    (:to :app-disclosures/AppDisclosurePage)
+    (:foreign-key :app-disclosures/entityId))
+
+  (cross-relation :app-disclosures/appDisclosuresToRepositoryAnchor
+    (:from :app-disclosures/AppDisclosurePage)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :app-disclosures/repositoryAnchorId))
+
+  (cross-relation :app-disclosures/appDisclosuresToCanonicalParent
+    (:from :app-disclosures/AppDisclosurePage)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :app-disclosures/canonicalTargetId))
+
   (action :app-disclosures/publish-disclosure-page
     (:target :app-disclosures/AppDisclosurePage)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a disclosure page as published and updates the lastUpdated timestamp."))
-
-  (action :app-disclosures/validate-app-identifier
-    (:target :app-disclosures/AppIdentifier)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Runs check-folders.mjs rules against an app identifier and sets isValidPackageName."))
-
-  (action :app-disclosures/register-data-transfer-regime
-    (:target :app-disclosures/DataTransferRegime)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates or updates a country-level data-protection regime record with article 17 paragraph 2 measures."))
+    (:meaning "Publishes a disclosure page, setting isActive to true and recording the publishedAt timestamp."))
 
   (action :app-disclosures/activate-consent-dialog-link
     (:target :app-disclosures/ConsentDialogLink)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Verifies that a foreign-info-url resolves and sets isActive to true."))
+    (:meaning "Activates a consent dialog link by setting isActive to true and recording the activatedAt timestamp."))
+
+  (action :app-disclosures/register-data-transfer-regime
+    (:target :app-disclosures/DataTransferRegime)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new country-level data transfer regime with its regulatory body and country code."))
+
+  (action :app-disclosures/validate-app-identifier
+    (:target :app-disclosures/AppIdentifier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs Android package name validation against the identifier and updates isValidPackage accordingly."))
 
   (action :app-disclosures/run-folder-validation-ci
     (:target :app-disclosures/FolderValidationRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Increments violationCount for any rule that fails during a CI run on check.yml."))
+    (:meaning "Triggers the check-folders.mts CI script and updates lastCiRunAt for all enforced rules."))
+
+  (action :app-disclosures/generate-validation-digest
+    (:target :app-disclosures/ValidationDigest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes a SHA-256 digest binding the current VALIDATE_ONLY admission state to VALIDATE_AND_EXECUTE."))
 
 )

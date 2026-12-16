@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerDataTransferRegime {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    article17Paragraph2Measures: {
-      displayName: 'Article17Paragraph2Measures';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,17 +53,35 @@ export namespace registerDataTransferRegime {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     regimeName: {
       displayName: 'RegimeName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresConsent: {
-      displayName: 'RequiresConsent';
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    regulatoryBody: {
+      displayName: 'RegulatoryBody';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,10 @@ export namespace registerDataTransferRegime {
   };
 
   /**
-   * Creates or updates a country-level data-protection regime record with article 17 paragraph 2 measures.
+   * Registers a new country-level data transfer regime with its regulatory body and country code.
    */
   export interface Params {
-    readonly article17Paragraph2Measures?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly countryCode: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +115,15 @@ export namespace registerDataTransferRegime {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly regimeName: ActionParam.PrimitiveType<'string'>;
 
-    readonly requiresConsent: ActionParam.PrimitiveType<'boolean'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly regulatoryBody: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerDataTransferRegime {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a country-level data-protection regime record with article 17 paragraph 2 measures.
+     * Registers a new country-level data transfer regime with its regulatory body and country code.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerDataTransferRegime.Params,
@@ -124,28 +148,31 @@ export namespace registerDataTransferRegime {
 }
 
 /**
- * Creates or updates a country-level data-protection regime record with article 17 paragraph 2 measures.
+ * Registers a new country-level data transfer regime with its regulatory body and country code.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [article17Paragraph2Measures]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} countryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} regimeName
- * @param {ActionParam.PrimitiveType<"boolean">} requiresConsent
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} regulatoryBody
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerDataTransferRegime extends ActionDefinition<registerDataTransferRegime.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerDataTransferRegime';
-    description: 'Creates or updates a country-level data-protection regime record with article 17 paragraph 2 measures.';
+    description: 'Registers a new country-level data transfer regime with its regulatory body and country code.';
     displayName: 'Register Data Transfer Regime';
     modifiedEntities: {
       DataTransferRegime: {

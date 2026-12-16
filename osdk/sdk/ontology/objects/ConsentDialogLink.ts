@@ -17,29 +17,50 @@ import type {
 
 export namespace ConsentDialogLink {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dialogType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'operationId'
-    | 'resolvedUrl'
-    | 'runtimeProfile'
+    | 'linkUrl'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly disclosurePages: AppDisclosurePage.ObjectSet;
+    readonly targetPages: AppDisclosurePage.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DialogType'
+     */
+    readonly dialogType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +94,21 @@ export namespace ConsentDialogLink {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'LinkUrl'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly linkUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedUrl'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolvedUrl: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeProfile'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runtimeProfile: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ConsentDialogLink extends $ObjectTypeDefinition {
     strictProps: ConsentDialogLink.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConsentDialogLink';
-    description: "A reference from a kotoba-lang restricted-wasm-v1 operation's foreign-info-url to a disclosure page.";
+    description: 'A link from a consent dialog (foreign-info-url) to a disclosure page, used in actor-runtime operations.';
     displayName: 'Consent Dialog Link';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface ConsentDialogLink extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      disclosurePages: $ObjectMetadata.Link<AppDisclosurePage, true>;
+      targetPages: $ObjectMetadata.Link<AppDisclosurePage, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,27 @@ export interface ConsentDialogLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DialogType'
+       */
+      dialogType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +229,21 @@ export interface ConsentDialogLink extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'LinkUrl'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      linkUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedUrl'
+       *   display name: 'OntologyVerificationState'
        */
-      resolvedUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeProfile'
+       *   display name: 'RepositoryAnchorId'
        */
-      runtimeProfile: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateAppIdentifier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    appName: {
+      displayName: 'AppName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +53,17 @@ export namespace validateAppIdentifier {
       nullable: false;
       type: 'string';
     };
-    isValidPackageName: {
-      displayName: 'IsValidPackageName';
+    isValidPackage: {
+      displayName: 'IsValidPackage';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     packageName: {
       displayName: 'PackageName';
@@ -59,10 +77,10 @@ export namespace validateAppIdentifier {
       nullable: false;
       type: 'string';
     };
-    tauriIdentifier: {
-      displayName: 'TauriIdentifier';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,9 +98,13 @@ export namespace validateAppIdentifier {
   };
 
   /**
-   * Runs check-folders.mjs rules against an app identifier and sets isValidPackageName.
+   * Runs Android package name validation against the identifier and updates isValidPackage accordingly.
    */
   export interface Params {
+    readonly appName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +115,15 @@ export namespace validateAppIdentifier {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValidPackageName?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isValidPackage?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly packageName: ActionParam.PrimitiveType<'string'>;
 
     readonly releaseId: ActionParam.PrimitiveType<'string'>;
 
-    readonly tauriIdentifier: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace validateAppIdentifier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs check-folders.mjs rules against an app identifier and sets isValidPackageName.
+     * Runs Android package name validation against the identifier and updates isValidPackage accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateAppIdentifier.Params,
@@ -124,28 +148,31 @@ export namespace validateAppIdentifier {
 }
 
 /**
- * Runs check-folders.mjs rules against an app identifier and sets isValidPackageName.
+ * Runs Android package name validation against the identifier and updates isValidPackage accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} appName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isValidPackageName]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidPackage]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} packageName
  * @param {ActionParam.PrimitiveType<"string">} releaseId
- * @param {ActionParam.PrimitiveType<"string">} tauriIdentifier
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateAppIdentifier extends ActionDefinition<validateAppIdentifier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateAppIdentifier';
-    description: 'Runs check-folders.mjs rules against an app identifier and sets isValidPackageName.';
+    description: 'Runs Android package name validation against the identifier and updates isValidPackage accordingly.';
     displayName: 'Validate App Identifier';
     modifiedEntities: {
       AppIdentifier: {

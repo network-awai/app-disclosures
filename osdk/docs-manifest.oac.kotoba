@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for network-awai/app-disclosures
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appdisclosures.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-disclosures")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2439)
+    (:md/sha256 "8ba5478f6044b452b83dd54e9b79fc2cda995edf591c0c4c2ad7d93988ec80dd"))
+
+)
