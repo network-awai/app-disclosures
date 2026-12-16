@@ -2,8 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AppIdentifier } from './AppIdentifier.js';
-import type { DataTransferRegime } from './DataTransferRegime.js';
 import type { ConsentDialogLink } from './ConsentDialogLink.js';
+import type { DataTransferRegime } from './DataTransferRegime.js';
+import type { ValidationDigest } from './ValidationDigest.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +22,37 @@ import type {
 
 export namespace AppDisclosurePage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'folderName'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'lastUpdated'
-    | 'pagePath'
-    | 'sectionCount'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'pageUrl'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly appIdentifier: $SingleLinkAccessor<AppIdentifier>;
-    readonly consentDialogLink: $SingleLinkAccessor<ConsentDialogLink>;
-    readonly dataTransferRegime: $SingleLinkAccessor<DataTransferRegime>;
+    readonly bindingDigest: $SingleLinkAccessor<ValidationDigest>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly referencedRegimes: DataTransferRegime.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceLink: $SingleLinkAccessor<ConsentDialogLink>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,33 +80,45 @@ export namespace AppDisclosurePage {
     /**
      *   property status: active
      *
+     *   display name: 'FolderName'
+     */
+    readonly folderName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsActive'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PagePath'
+     *   display name: 'PageUrl'
      */
-    readonly pagePath: $PropType['string'] | undefined;
+    readonly pageUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionCount'
+     *   display name: 'PublishedAt'
      */
-    readonly sectionCount: $PropType['integer'] | undefined;
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +161,7 @@ export interface AppDisclosurePage extends $ObjectTypeDefinition {
     strictProps: AppDisclosurePage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppDisclosurePage';
-    description: 'A public HTML disclosure page hosted under disclosures.awai.network, linked from a consent dialog via foreign-info-url.';
+    description: 'A public HTML disclosure page served at disclosures.awai.network, linked from a consent dialog for a specific app.';
     displayName: 'App Disclosure Page';
     icon: {
       type: 'blueprint';
@@ -143,20 +170,29 @@ export interface AppDisclosurePage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       appIdentifier: $ObjectMetadata.Link<AppIdentifier, false>;
-      consentDialogLink: $ObjectMetadata.Link<ConsentDialogLink, false>;
-      dataTransferRegime: $ObjectMetadata.Link<DataTransferRegime, false>;
+      bindingDigest: $ObjectMetadata.Link<ValidationDigest, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      referencedRegimes: $ObjectMetadata.Link<DataTransferRegime, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceLink: $ObjectMetadata.Link<ConsentDialogLink, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,33 +220,45 @@ export interface AppDisclosurePage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FolderName'
+       */
+      folderName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsActive'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PagePath'
+       *   display name: 'PageUrl'
        */
-      pagePath: $PropertyDef<'string', 'nullable', 'single'>;
+      pageUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionCount'
+       *   display name: 'PublishedAt'
        */
-      sectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

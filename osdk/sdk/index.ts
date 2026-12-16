@@ -1,5 +1,6 @@
 export {
   activateConsentDialogLink,
+  generateValidationDigest,
   publishDisclosurePage,
   registerDataTransferRegime,
   runFolderValidationCi,
@@ -16,6 +17,9 @@ export {
   ConsentDialogLink,
   DataTransferRegime,
   FolderValidationRule,
+  RepositoryAnchor,
+  SekaiShushuDomain,
+  ValidationDigest,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

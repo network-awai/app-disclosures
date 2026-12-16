@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateConsentDialogLink {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dialogType: {
+      displayName: 'DialogType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,22 +65,22 @@ export namespace activateConsentDialogLink {
       nullable: true;
       type: 'boolean';
     };
-    operationId: {
-      displayName: 'OperationId';
+    linkUrl: {
+      displayName: 'LinkUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    resolvedUrl: {
-      displayName: 'ResolvedUrl';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    runtimeProfile: {
-      displayName: 'RuntimeProfile';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +98,16 @@ export namespace activateConsentDialogLink {
   };
 
   /**
-   * Verifies that a foreign-info-url resolves and sets isActive to true.
+   * Activates a consent dialog link by setting isActive to true and recording the activatedAt timestamp.
    */
   export interface Params {
+    readonly activatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dialogType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +119,11 @@ export namespace activateConsentDialogLink {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly operationId: ActionParam.PrimitiveType<'string'>;
+    readonly linkUrl: ActionParam.PrimitiveType<'string'>;
 
-    readonly resolvedUrl: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runtimeProfile: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace activateConsentDialogLink {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verifies that a foreign-info-url resolves and sets isActive to true.
+     * Activates a consent dialog link by setting isActive to true and recording the activatedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateConsentDialogLink.Params,
@@ -124,28 +148,31 @@ export namespace activateConsentDialogLink {
 }
 
 /**
- * Verifies that a foreign-info-url resolves and sets isActive to true.
+ * Activates a consent dialog link by setting isActive to true and recording the activatedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} activatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} dialogType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} operationId
- * @param {ActionParam.PrimitiveType<"string">} resolvedUrl
- * @param {ActionParam.PrimitiveType<"string">} runtimeProfile
+ * @param {ActionParam.PrimitiveType<"string">} linkUrl
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateConsentDialogLink extends ActionDefinition<activateConsentDialogLink.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateConsentDialogLink';
-    description: 'Verifies that a foreign-info-url resolves and sets isActive to true.';
+    description: 'Activates a consent dialog link by setting isActive to true and recording the activatedAt timestamp.';
     displayName: 'Activate Consent Dialog Link';
     modifiedEntities: {
       ConsentDialogLink: {

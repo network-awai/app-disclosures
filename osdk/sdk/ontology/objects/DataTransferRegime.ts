@@ -17,29 +17,32 @@ import type {
 
 export namespace DataTransferRegime {
   export type PropertyKeys =
-    | 'article17Paragraph2Measures'
+    | 'canonicalTargetId'
     | 'countryCode'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'regimeName'
-    | 'requiresConsent'
+    | 'registeredAt'
+    | 'regulatoryBody'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly disclosurePages: AppDisclosurePage.ObjectSet;
+    readonly referencingPage: $SingleLinkAccessor<AppDisclosurePage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Article17Paragraph2Measures'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly article17Paragraph2Measures: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace DataTransferRegime {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegimeName'
      */
     readonly regimeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresConsent'
+     *   display name: 'RegisteredAt'
      */
-    readonly requiresConsent: $PropType['boolean'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegulatoryBody'
+     */
+    readonly regulatoryBody: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface DataTransferRegime extends $ObjectTypeDefinition {
     strictProps: DataTransferRegime.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DataTransferRegime';
-    description: 'A country-level data-protection regime referenced in disclosure sections, including recipient measures under 施行規則 17 条 2 項.';
+    description: 'A country-level data protection regime referenced by disclosure pages, per 施行規則 17 条 2 項.';
     displayName: 'Data Transfer Regime';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface DataTransferRegime extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      disclosurePages: $ObjectMetadata.Link<AppDisclosurePage, true>;
+      referencingPage: $ObjectMetadata.Link<AppDisclosurePage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,9 @@ export interface DataTransferRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Article17Paragraph2Measures'
+       *   display name: 'CanonicalTargetId'
        */
-      article17Paragraph2Measures: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface DataTransferRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegimeName'
        */
       regimeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresConsent'
+       *   display name: 'RegisteredAt'
        */
-      requiresConsent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegulatoryBody'
+       */
+      regulatoryBody: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
