@@ -8,7 +8,7 @@ A consent dialog links to these pages, for example from the `foreign-info-url` o
 
 One folder per app, named by the app's **Android package name**: the `identifier` in the app's `tauri.conf.json`. The Store and the APK signer use the same value. In series apps it usually equals the `id` in `release.json`, but not always (for example, `itonami-market-android` has identifier `network.awai.itonami.market`), so always take it from `tauri.conf.json`.
 
-`scripts/check-folders.mjs` rejects a top-level folder whose name is not a valid Android package name: at least two segments separated by dots; each segment starts with a letter and holds only letters, digits and `_`; no Java keyword as a segment. CI runs it on every pull request.
+`scripts/check-folders.mts` (`osdk/` and `scripts/` are not apps) rejects a top-level folder whose name is not a valid Android package name: at least two segments separated by dots; each segment starts with a letter and holds only letters, digits and `_`; no Java keyword as a segment. CI runs it on every pull request.
 
 ```
 <app id>/foreign-info.html   one section per country: #us, #gb, …

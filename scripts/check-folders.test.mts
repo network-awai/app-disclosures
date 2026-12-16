@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { mkdtempSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { folderProblems, packageNameProblem } from "./check-folders.mjs";
+import { folderProblems, packageNameProblem } from "./check-folders.mts";
 
 test("valid Android package names pass", () => {
   for (const n of ["network.itonami.koukokuscout", "network.awai.itonami.market", "cloud.itonami.manabi_cert_prep", "a.b", "Com.Example2"]) {
@@ -18,8 +18,8 @@ test("invalid names are rejected", () => {
   }
 });
 
-test("the folder check ignores dot folders and scripts, and lists bad app folders", () => {
+test("the folder check ignores dot folders, scripts and osdk, and lists bad app folders", () => {
   const root = mkdtempSync(path.join(tmpdir(), "disclosures-"));
-  for (const d of [".github", "scripts", "network.itonami.koukokuscout", "itonami-market-android"]) mkdirSync(path.join(root, d));
+  for (const d of [".github", "scripts", "osdk", "network.itonami.koukokuscout", "itonami-market-android"]) mkdirSync(path.join(root, d));
   assert.deepEqual(folderProblems(root).map((r) => r.name), ["itonami-market-android"]);
 });

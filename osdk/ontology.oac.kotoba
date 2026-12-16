@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-disclosures
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appdisclosures.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-disclosures")
+  (:iri-base "https://itonami.cloud/ns/app-disclosures#")
+
+  (class :app-disclosures/AppDisclosurePage
+    (:extends [:kotoba/Resource])
+    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/pagePath :app-disclosures/sectionCount :app-disclosures/isPublished :app-disclosures/lastUpdated])
+    (:invariant "Every active ConsentDialogLink must resolve to exactly one published AppDisclosurePage.")
+    (:meaning "Resolves the foreign-info-url field in a kotoba restricted-wasm-v1 operation to the correct disclosure page path."))
+
+  (class :app-disclosures/AppIdentifier
+    (:extends [:kotoba/Resource])
+    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/packageName :app-disclosures/tauriIdentifier :app-disclosures/releaseId :app-disclosures/isValidPackageName])
+    (:invariant "Every AppIdentifier with isValidPackageName=true must satisfy at least two dot-separated segments, each starting with a letter and containin")
+    (:meaning "Enforces Android package name syntax rules from check-folders.mjs against AppIdentifier records."))
+
+  (class :app-disclosures/DataTransferRegime
+    (:extends [:kotoba/Resource])
+    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/countryCode :app-disclosures/regimeName :app-disclosures/requiresConsent :app-disclosures/article17Paragraph2Measures])
+    (:invariant "Each DataTransferRegime must map to at most one section per AppDisclosurePage, and every section on a published page must correspond to a re")
+    (:meaning "Maps DataTransferRegime records to the corresponding anchor sections (#us, #gb, …) on AppDisclosurePage."))
+
+  (class :app-disclosures/ConsentDialogLink
+    (:extends [:kotoba/Resource])
+    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/operationId :app-disclosures/runtimeProfile :app-disclosures/resolvedUrl :app-disclosures/isActive])
+    (:invariant "AppIdentifier.tauriIdentifier must always be sourced from tauri.conf.json, never inferred from release.json id.")
+    (:meaning "Extracts the identifier field from tauri.conf.json to populate AppIdentifier.tauriIdentifier."))
+
+  (class :app-disclosures/FolderValidationRule
+    (:extends [:kotoba/Resource])
+    (:implements [:app-disclosures/DomainGovernedArtifact])
+    (:primary-key :app-disclosures/entityId)
+    (:required [:app-disclosures/entityId :app-disclosures/ruleName :app-disclosures/pattern :app-disclosures/isEnforcedInCi :app-disclosures/violationCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A rule enforced by scripts/check-folders.mjs to ensure top-level folder names are valid Android package names."))
+
+  (relation :app-disclosures/appIdentifierHasDisclosurePage
+    (:from :app-disclosures/AppIdentifier)
+    (:to :app-disclosures/AppDisclosurePage)
+    (:foreign-key :app-disclosures/entityId))
+
+  (relation :app-disclosures/dataTransferRegimeAppearsInDisclosurePage
+    (:from :app-disclosures/DataTransferRegime)
+    (:to :app-disclosures/AppDisclosurePage)
+    (:foreign-key :app-disclosures/entityId))
+
+  (relation :app-disclosures/consentDialogLinkPointsToDisclosurePage
+    (:from :app-disclosures/ConsentDialogLink)
+    (:to :app-disclosures/AppDisclosurePage)
+    (:foreign-key :app-disclosures/entityId))
+
+  (relation :app-disclosures/folderValidationRuleAppliesToAppIdentifier
+    (:from :app-disclosures/FolderValidationRule)
+    (:to :app-disclosures/AppIdentifier)
+    (:foreign-key :app-disclosures/entityId))
+
+  (action :app-disclosures/publish-disclosure-page
+    (:target :app-disclosures/AppDisclosurePage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a disclosure page as published and updates the lastUpdated timestamp."))
+
+  (action :app-disclosures/validate-app-identifier
+    (:target :app-disclosures/AppIdentifier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs check-folders.mjs rules against an app identifier and sets isValidPackageName."))
+
+  (action :app-disclosures/register-data-transfer-regime
+    (:target :app-disclosures/DataTransferRegime)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a country-level data-protection regime record with article 17 paragraph 2 measures."))
+
+  (action :app-disclosures/activate-consent-dialog-link
+    (:target :app-disclosures/ConsentDialogLink)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies that a foreign-info-url resolves and sets isActive to true."))
+
+  (action :app-disclosures/run-folder-validation-ci
+    (:target :app-disclosures/FolderValidationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Increments violationCount for any rule that fails during a CI run on check.yml."))
+
+)

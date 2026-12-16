@@ -1,7 +1,7 @@
 // Every top-level folder is an app, named by its Android package name (the Tauri identifier).
 // Rules (Android applicationId / Java package): two or more segments separated by "."; each
 // segment starts with a letter and holds only ASCII letters, digits and "_"; no Java keyword.
-// usage: node scripts/check-folders.mjs [root]   (exit 1 and list the bad names on failure)
+// usage: node scripts/check-folders.mts [root]   (exit 1 and list the bad names on failure)
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -10,10 +10,10 @@ const JAVA_KEYWORDS = new Set(("abstract assert boolean break byte case catch ch
   "extends final finally float for goto if implements import instanceof int interface long native new package private protected " +
   "public return short static strictfp super switch synchronized this throw throws transient try void volatile while " +
   "true false null _ var yield record sealed permits non-sealed").split(" "));
-// Repository files and folders that are not apps.
-export const NOT_APPS = new Set(["scripts"]);
+// Repository files and folders that are not apps (osdk/ is the repository's Palantir OSDK package, AWAI-4352).
+export const NOT_APPS = new Set(["scripts", "osdk"]);
 
-export function packageNameProblem(name) {
+export function packageNameProblem(name: string): string | null {
   const segments = name.split(".");
   if (segments.length < 2) return "needs at least two segments";
   for (const seg of segments) {
@@ -23,7 +23,7 @@ export function packageNameProblem(name) {
   return null;
 }
 
-export function folderProblems(root) {
+export function folderProblems(root: string): Array<{ name: string; problem: string | null }> {
   return readdirSync(root, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith(".") && !NOT_APPS.has(e.name))
     .map((e) => ({ name: e.name, problem: packageNameProblem(e.name) }))
