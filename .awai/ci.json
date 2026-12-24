@@ -7,11 +7,15 @@
       "steps": [
         {
           "id": "script-tests",
-          "run": "node --test scripts/check-folders.test.mts"
+          "run": "node --test scripts/check-folders.test.mts scripts/check-disclosures.test.mts"
         },
         {
           "id": "app-folders-are-android-package-names",
           "run": "node scripts/check-folders.mts"
+        },
+        {
+          "id": "required-pages-and-sections",
+          "run": "node scripts/check-disclosures.mts"
         }
       ]
     },

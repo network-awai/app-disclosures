@@ -19,6 +19,17 @@ Example: `https://disclosures.awai.network/network.itonami.koukokuscout/foreign-
 
 A web-only app with no Tauri app gets an id of the same reverse-domain form, chosen by Itonami, with no hyphen: for example `network.awai.itonami.marketweb` for the Market web app. The app names that id in its descriptor as the id of its disclosure pages.
 
+## Required pages
+
+`scripts/app-disclosures.mts` lists, for each app, the countries it sends information to, whether it needs `sending.html`, and every section id that has been published. `scripts/check-disclosures.mts` compares that list with the files and runs in CI on every pull request. It refuses:
+
+- an app folder that is not in the list
+- a country without its section in `foreign-info.html`
+- a missing `sending.html`, unless the list gives the reason it is not needed, or names the issue in which Legal still has to decide
+- a published page or section id that is gone, and a link between pages that leads nowhere
+
+A new page or section goes into the list in the same pull request.
+
 ## URLs are permanent
 
 Apps ship these URLs inside signed builds and descriptors, so a published URL never changes and is never removed.
