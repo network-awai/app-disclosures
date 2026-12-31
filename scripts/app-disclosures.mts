@@ -44,8 +44,8 @@ export const APP_DISCLOSURES: Readonly<Record<string, AppDisclosures>> = {
     anchors: {
       "foreign-info.html": ["us", "us-en", "gb", "gb-en"],
       "sending.html": [
-        "audience", "recipients", "commoncrawl-index", "commoncrawl-data", "yataverse", "huggingface-model",
-        "jsdelivr-runtime", "processors", "not-sending",
+        "audience", "recipients", "commoncrawl-index", "commoncrawl-data", "yataverse", "murakumo-inference",
+        "huggingface-model", "jsdelivr-runtime", "processors", "not-sending",
       ],
     },
   },
