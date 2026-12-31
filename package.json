@@ -1,0 +1,12 @@
+{
+  "name": "@network-awai/app-disclosures",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "disclosures:generate": "node scripts/generate-disclosures.mts --write",
+    "disclosures:check": "node scripts/generate-disclosures.mts --check",
+    "typecheck": "osdk/node_modules/.bin/tsc --noEmit -p tsconfig.json",
+    "test": "node --test scripts/check-folders.test.mts scripts/check-disclosures.test.mts scripts/generate-disclosures.test.mts",
+    "check": "node scripts/check-folders.mts && node scripts/check-disclosures.mts && node scripts/generate-disclosures.mts --check && pnpm run test && pnpm --dir osdk run check"
+  }
+}

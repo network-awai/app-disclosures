@@ -8,18 +8,25 @@
     ],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "resolveJsonModule": true,
+    "typeRoots": [
+      "./node_modules/@types"
+    ],
     "types": [
       "node"
     ]
   },
   "include": [
-    "./*.mts"
+    "./*.mts",
+    "./src/**/*.ts",
+    "./src/**/*.tsx",
+    "../scripts/*.mts"
   ],
   "exclude": [
     "node_modules",
