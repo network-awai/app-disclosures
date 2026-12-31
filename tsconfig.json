@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
+    "typeRoots": [
+      "./osdk/node_modules/@types"
+    ],
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "osdk/*.mts",
+    "osdk/src/**/*.ts",
+    "osdk/src/**/*.tsx",
+    "scripts/*.mts"
+  ],
+  "exclude": [
+    "osdk/node_modules",
+    "osdk/sdk/dist"
+  ]
+}
